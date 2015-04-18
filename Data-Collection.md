@@ -2,10 +2,7 @@ Data Collection Policy
 ----------------------
 
 Data collection is one of the hardest parts of a project like uProxy. Being able
-to collect usage data is incredibly valuable to us for two main reasons. First,
-it allows us to justify the effort we spend, by pointing to the amount of usage.
-Second, it allows us to learn where users fall off, what experience users are
-having with the proxy, where to focus development, and identify bugs.
+to collect usage data is incredibly valuable as it allows us to learn where users fall off, what experience users are having with the proxy, where to focus development, and identify bugs.
 
 At the same time, we do not want to spy on you - because that would be sleezy,
 and defeats the whole point of uProxy.
