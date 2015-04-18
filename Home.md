@@ -15,8 +15,8 @@ How uProxy Works
 How to make uProxy Better
 -------------------------
 
-* Contributing Code
-* Reporting Bugs
+* Contributing Code - see the [uProxy Coding Guide](https://docs.google.com/document/d/12RfgwSLnEm-X5Knj1xFVGpp-MH7BdWjuzzo_g7xabro/edit)
+* Reporting Bugs - Add issues to [the uproxy issue tracker on github](https://github.com/uProxy/uproxy/issues)
 * Adding a social network
 * uProxy Cloud
 * uProxy Mobile
