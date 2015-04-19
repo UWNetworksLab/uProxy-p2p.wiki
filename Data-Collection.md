@@ -2,31 +2,26 @@ Data Collection Policy
 ----------------------
 
 Data collection is one of the hardest parts of a project like uProxy. Being able
-to collect usage data is incredibly valuable as it allows us to learn where users fall off, what experience users are having with the proxy, where to focus development, and identify bugs.
+to collect usage data is incredibly valuable; it allows us to learn about the experience users are having with uProxy and find out where they fall off, and where we should focus development. It can be one of the best ways to find bugs and to assess their severity. 
 
-At the same time, we do not want to spy on you - because that would be sleezy,
-and defeats the whole point of uProxy.
+At the same time, we do not want to spy on you, because that would be sleazy, and it would defeat the whole purpose of uProxy. To that end, we have adopted the following data collection strategy.
 
-To that end, we have adopted the following data collection strategy.
-
-* We will collect recent logs, along with a snapshot of client state when the
-'report feedback' functionality in the client is used. userIDs of your contacts
-will be masked, but we will treat this data as personally identifying and
+* When the 'report feedback' functionality is used, and the include logs checkbox is marked, we will collect recent logs, along with a snapshot of client state. The userIDs of your contacts
+will be masked, but we will treat all logs data as personally identifying and
 erase those logs once they have been investigated by our development team. At a
 maximum, these logs will be retained for 3 months.
 
 * We will also ask users to opt-in to report usage statistics. We will take four
-precautions with these usage statistics to do right with your data:
+precautions with these usage statistics to protect your data:
 
   1. All report data will be hidden through a process known as [cloud fronting](https://trac.torproject.org/projects/tor/wiki/doc/meek#Overview),
-and will be reported at irregular intervals. Together, these techniques will make
-it difficult for a network adversary to use these requests to identify that you
-are a uProxy user. The cloud fronting technique is also be used for feedback
+and will be reported at irregular intervals over an SSL-encrypted connection. Together, these techniques will make
+it difficult for a network adversary to use the requests to identify that you
+are a uProxy user. The cloud fronting technique is also used for feedback
 submissions.
 
-  2. Usage statistics will be anonymized using the [RAPPOR](https://github.com/willscott/rappor) algorithm. You can
-think of this algorithm as randomly flipping a coin and deciding whether to report
-your actual usage data, or made up data. It means that we cannot trust any
+  2. Usage statistics will be anonymized using the [RAPPOR](https://github.com/willscott/rappor) algorithm. You can think of this algorithm as randomly flipping a coin and deciding whether to report
+your actual usage data or made up data. It means that we cannot trust any
 individual report, but can only learn usage information in aggregate, and that
 your report cannot be used to prove anything about your usage of uProxy.
 
