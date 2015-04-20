@@ -2,11 +2,11 @@ Data Collection Policy
 ----------------------
 
 Data collection is one of the hardest parts of a project like uProxy. Being able
-to collect usage data is incredibly valuable; it allows us to learn about the experience users are having with uProxy and find out where they fall off, and where we should focus development. It can be one of the best ways to find bugs and to assess their severity. 
+to collect usage data is incredibly valuable; it allows us to learn about the experience users are having with uProxy and find out where they fall off, and where we should focus development. It can be one of the best ways to find bugs and assess their severity. 
 
 At the same time, we do not want to spy on you, because that would be sleazy, and it would defeat the whole purpose of uProxy. To that end, we have adopted the following data collection strategy.
 
-* When the 'report feedback' functionality is used, and the include logs checkbox is marked, we will collect recent logs, along with a snapshot of client state. The userIDs of your contacts
+* When the 'report feedback' functionality is used, and the include logs checkbox is marked, we will collect recent logs, along with a snapshot of client state. The user ID's of your contacts
 will be masked, but we will treat all logs data as personally identifying and
 erase those logs once they have been investigated by our development team. At a
 maximum, these logs will be retained for 3 months.
