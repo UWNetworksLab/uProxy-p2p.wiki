@@ -13,9 +13,9 @@ Tactics
 3. **Extendable Social Networks.** We have built uProxy so that you can use social network providers written by third parties. Some examples of social providers you can host yourself, without trusting us, are [social-xmpp](https://github.com/freedomjs/freedom-social-xmpp), [social-IRC](https://github.com/freedomjs/freedom-social-irc), and [social-email](https://github.com/soycode/freedom-asocial-email). We expect to continue improving our user interface to make it easier to use these alternative networks.
 
 
-How to use uProxy without trusting us
--------------------------------------
+How to use uProxy while minimizing the need to trust others
+-----------------------------------------------------------
 
 1. Do not enable metric data collection, or report feedback. These options will cause requests to be made from your machine to servers run by the uProxy team. Including logs in reported feedback, in particular, will send some personally identifiable information, like your IP address, to us.
 
-2. Do not log into the Facebook or Google networks. These networks will reveal your use of uProxy to your network and to the company that runs the social network. The Facebook provider implements presence notifications through Firebase, so that network also may leak information of your uProxy usage to Google, which owns Firebase. Instead, you can use the one-off "copy-paste" initiation, which allows you to pass invitations over an out-of-band secure channel of your choice. With the tactics above, we describe how we hope to improve the experience for custom initiation, in the future.
+2. Do not log into the Facebook or Google networks. These networks make it possible for adversarial "friends" and the company that runs the social network to detect that you're using uProxy. The Facebook provider implements presence notifications through Firebase, so using Facebook may also leak information about your uProxy usage to Google, which owns Firebase. Instead, you can use the one-off "copy-paste" initiation, which allows you to pass invitations over an out-of-band secure channel of your choice. With the tactics above, we describe how we hope to improve the experience for custom initiation, in the future.
