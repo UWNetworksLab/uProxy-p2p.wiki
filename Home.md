@@ -11,6 +11,7 @@ How uProxy Works
 * Packaging
 * Logging
 * [[Data Collection|data-collection]]
+* [[Trusting Us|trust]]
 
 How to make uProxy Better
 -------------------------
