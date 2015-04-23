@@ -10,7 +10,7 @@ Tactics
 
 2. **Principle of Least Privilege.** The bulk of uProxy code is run in web-workers, which do not have access to privileged browser-extension APIs. This helps reduce the size of the trusted code base to the [freedom.js library](https://github.com/freedomjs/freedom). We will continue testing and hardening that library with a focus on code containment.
 
-3. **Extendable Social Networks.** We have built uProxy so that you can use social network providers written by third parties. Some examples of social providers you can host yourself, without trusting us, are [social-xmpp](https://github.com/freedomjs/freedom-social-xmpp), [social-IRC](https://github.com/freedomjs/freedom-social-irc), and [social-email](https://github.com/soycode/freedom-asocial-email). We expect to continue improving our user interface to make it easier to use these alternative networks.
+3. **Extendable Social Networks.** We have built uProxy so that you can use social network providers written by third parties. Some examples of social providers you can host yourself, without trusting us, are [social-xmpp](https://github.com/freedomjs/freedom-social-xmpp), [social-IRC](https://github.com/freedomjs/freedom-social-irc), and [social-email](https://github.com/soycode/freedom-social-email). We expect to continue improving our user interface to make it easier to use these alternative networks.
 
 
 How to use uProxy while minimizing the need to trust others
