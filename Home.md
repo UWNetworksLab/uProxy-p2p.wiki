@@ -1,7 +1,7 @@
 uProxy
 ======
 
-Note: this wiki is very much under development. Contributions are very much welcome!
+Note: this wiki is very much under development. Contributions are very welcome!
 
 How uProxy Works
 ----------------
