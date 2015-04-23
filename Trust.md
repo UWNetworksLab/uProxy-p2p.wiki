@@ -1,7 +1,7 @@
 How to (not) trust uProxy
 =========================
 
-We would like to minimize the amount of trust you need to place in the uProxy team, when using uProxy. Our work in this direction is ongoing. This document exists to state where we are and the tactics we're using to reduce the trust you need to place in us.
+We would like to minimize the amount of trust you need to place in the uProxy team when using uProxy. Our work in this direction is ongoing. This document exists to explain what we are doing now and the tactics we are using to reduce the trust you need to place in us.
 
 Tactics
 -------
