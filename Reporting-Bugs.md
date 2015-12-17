@@ -1,5 +1,6 @@
 ## A helpful template for bug-reports 
 
+```
 uProxy Version:
 Browser Version:
 OS:
@@ -13,3 +14,5 @@ What steps will reproduce the problem?
 What is the expected output? An what do you see instead?
 
 Other relevant information: 
+
+```
