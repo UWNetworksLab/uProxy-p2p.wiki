@@ -4,9 +4,9 @@ Typically, uProxy for Chrome is installed through the [Chrome Web Store](https:/
 
 If this affects you, our first recommendation is to try [uProxy for Firefox](https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/). Since the Firefox Add-ons Site is accessible to more people around the world, there's a good chance this will work for you. All you have to do to install uProxy for Firefox is open [uproxy.org/install](https://www.uproxy.org/install) or [https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/](https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/) from within Firefox and click the "Install" button. If you do not yet have Firefox installed, you can get it from [https://www.mozilla.org/firefox](https://www.mozilla.org/firefox).
 
-Alternatively, as long as GitHub.com remains accessible, you can install uProxy for Chrome through GitHub rather than through the Chrome Web Store. However, the installation process for this is much more complicated, and more importantly, when installed this way, uProxy will not be able to auto-update itself. Because we release significantly improved versions of uProxy as often as once a week, we strongly recommend trying uProxy for Firefox before resorting to installing uProxy for Chrome via GitHub. When uProxy is installed through your browser's official extension site (the Firefox Add-ons Site or the Chrome Web Store), your browser will be able to keep uProxy up-to-date (along with any other extensions you have installed) as long as it can connect to its extension site (which happens in the background while your browser is running).
+Alternatively, as long as GitHub.com remains accessible, you can install uProxy for Chrome through GitHub rather than through the Chrome Web Store. However, the installation process for this is much more complicated, and more importantly, when installed this way, Chrome will not be able to automatically keep uProxy updated to the latest version. Because we release significantly improved versions of uProxy often, we strongly recommend trying uProxy for Firefox before resorting to installing uProxy for Chrome via GitHub. When uProxy is installed through your browser's official extension site, i.e. the Firefox Add-ons Site or the Chrome Web Store, your browser will be able to keep uProxy up-to-date (along with any other extensions you have installed), as long as it can connect to the extension site. (This happens in the background while your browser is running.)
 
-That said, if you'd still like to install uProxy for Chrome via GitHub, please follow these instructions:
+If you'd still like to install uProxy for Chrome via GitHub, please follow these instructions:
 
 1. Go to https://github.com/uProxy/uproxy/releases/latest
 1. Under **Downloads**, choose **uProxy-chrome.zip**.
@@ -19,5 +19,6 @@ That said, if you'd still like to install uProxy for Chrome via GitHub, please f
 1. Click the **Load unpacked extension...** button again.
 1. This time, choose the "app" folder from inside the "chrome" folder you unzipped earlier.
 1. Now you should have uProxy fully installed. You should see the uProxy extension icon next to the url bar in Chrome, which you can click to start using it.
+1. Don't forget to check https://github.com/uProxy/uproxy/releases/latest regularly to see if a new version of uProxy is available, as Chrome will not be able to keep uProxy up-to-date automatically when installed via GitHub.
 
 Hope this helps, and if you have any trouble, as always, please feel free to [let us know](https://www.uproxy.org/discuss.html).
