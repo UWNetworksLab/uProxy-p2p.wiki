@@ -1,8 +1,6 @@
 # Installing uProxy for Chrome from GitHub
 
-Typically, uProxy for Chrome is installed through the [Chrome Web Store](https://chrome.google.com/webstore/detail/uproxy-part-1-of-2/pjpcdnccaekokkkeheolmpkfifcbibnj), or from the [uproxy.org/install](https://www.uproxy.org/install) page, which just connects to the Chrome Web Store under the hood.
-
-For many users, this works fine, but since the Chrome Web Store is blocked in some parts of the world, this does not always work for everyone.
+Typically, uProxy for Chrome is installed through the [Chrome Web Store](https://chrome.google.com/webstore/detail/uproxy-part-1-of-2/pjpcdnccaekokkkeheolmpkfifcbibnj), or from the [uproxy.org/install](https://www.uproxy.org/install) page, which just connects to the Chrome Web Store under the hood. For many users this works fine, but since the Chrome Web Store is blocked in some parts of the world, this does not always work for everyone.
 
 If this affects you, our first recommendation is to try [uProxy for Firefox](https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/). Since the Firefox Add-ons Site is accessible to more people around the world, there's a good chance this will work for you. All you have to do to install uProxy for Firefox is open [uproxy.org/install](https://www.uproxy.org/install) or [https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/](https://addons.mozilla.org/en-us/firefox/addon/uproxy-firefox/) from within Firefox and click the "Install" button. If you do not yet have Firefox installed, you can get it from [https://www.mozilla.org/firefox](https://www.mozilla.org/firefox).
 
