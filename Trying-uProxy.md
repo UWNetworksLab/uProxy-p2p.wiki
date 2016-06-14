@@ -1,7 +1,8 @@
 This document describes an exercise to install and run uProxy on Chrome, and manually verify that it is working.
 
 # Set up Chrome profiles
-Create two Chrome profiles for testing named “uProxy Alice” and “uProxy Bob”.
+Create two Chrome profiles for testing named “uProxy Alice” and “uProxy Bob”:
+![Chrome Profiles](images/chrome-profiles.png)
 
 See details on how to add users here: https://support.google.com/chrome/answer/2364824?hl=en
 
