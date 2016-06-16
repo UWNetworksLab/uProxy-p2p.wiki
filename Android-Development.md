@@ -1,7 +1,7 @@
 uProxy can now be built as an Android App, using the Cordova Chrome Apps (CCA)
 tool, also known as the [Chrome Apps for Mobile Toolchain](https://github.com/MobileChromeApps/mobile-chrome-apps).
 
-## Environment Set up
+## Environment Setup
 After following the steps under "Building uProxy from source",
  1. Install the Android SDK.  The easiest way to get it is as part of [Android Studio](https://developer.android.com/sdk/index.html).
    * *Linux-only* Add the Android tools to your path, e.g. by modifying your `.bashrc` to include `PATH=$PATH:$HOME/android-studio/tools`.
