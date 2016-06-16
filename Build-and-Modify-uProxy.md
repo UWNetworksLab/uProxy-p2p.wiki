@@ -46,10 +46,11 @@ ls build/dev/uproxy/chrome/{app,extension}
 
 ## Install uProxy
 
-Open [chrome://extensions](chrome://extensions) and load the two extensions you
-built. You can find instructions here:
-https://developer.chrome.com/extensions/getstarted#unpacked. Use the
-`build/dev/uproxy/chrome/extension` and `build/dev/uproxy/chrome/app` paths.
+Open [chrome://extensions](chrome://extensions) and follow the instructions on <https://developer.chrome.com/extensions/getstarted#unpacked>
+to install local unpacked extensions. You'll find them at:
+
+* `~/uproxy/codelab/build/dev/uproxy/chrome/extension`
+* `~/uproxy/codelab/build/dev/uproxy/chrome/app`
 
 Start the application and check that it opens correctly.
 
