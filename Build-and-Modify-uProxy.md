@@ -1,4 +1,4 @@
-This document describes an exercise to set up your development environment to build uProxy from the source, and how to rebuild it in case of changes.
+This document describes an exercise to build uProxy from the source and how to rebuild it after a change.
 
 ## Setup required tools
 
