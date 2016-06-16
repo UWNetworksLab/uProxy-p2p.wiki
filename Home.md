@@ -5,8 +5,9 @@ Note: this wiki is very much under development. Contributions are very welcome!
 
 Getting Started
 ---------------
-* [Try uProxy](https://github.com/uProxy/uproxy/wiki/Trying-uProxy) to get a better feel for what it does.
+* [Try uProxy](Try-uProxy) to get a better feel for what it does.
 * [Set up your development environment](https://github.com/uProxy/uproxy#development-setup)
+* [Build and Modify uProxy](Build-and-Modify-uProxy)
 * Read the [Coding Guide](https://docs.google.com/document/d/12RfgwSLnEm-X5Knj1xFVGpp-MH7BdWjuzzo_g7xabro/edit) to understand the uProxy Development Process.
 
 How uProxy Works
