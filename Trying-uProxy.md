@@ -2,6 +2,7 @@ This document describes an exercise to install and run uProxy on Chrome, and man
 
 # Set up Chrome profiles
 Create two Chrome profiles for testing named “uProxy Alice” and “uProxy Bob”:
+
 ![Chrome Profiles](images/chrome-profiles.png)
 
 See details on how to add users here: https://support.google.com/chrome/answer/2364824?hl=en
@@ -51,6 +52,9 @@ uProxy tells you when the connection is established or not, but you can also ver
 1. With Bob connected to Alice, go to `chrome://net-internals/#http2`
 1. When you open pages with Bob you’ll see new entries in the table, with a column indicating the proxy they are using. You should see a localhost 127.0.0.1 address there.
 1. If you disable the uProxy connection, you will get `direct://` as the proxy.
+
+![HTTP/2 Chrome Internals](images/chrome-internals-http2-connected.png)
+
 
 ## Inspecting public IP address
 If you are able to run Alice in a different network than Bob (a different machine is not enough), then you can also check the uProxy connection by looking up Bob’s public IP address on Google: https://www.google.com/#q=my+ip. When connected, Bob’s public IP will be the same as Alice’s.
