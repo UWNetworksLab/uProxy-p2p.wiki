@@ -116,3 +116,7 @@ tests, use
 ````
 grunt unit_test
 ````
+
+## Clean up
+
+Once you are done with the exercise, you can uninstall the extensions and delete the `~uproxy/codelab` directory.
