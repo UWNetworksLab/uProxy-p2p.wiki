@@ -99,6 +99,7 @@ If you have the application open, you can press `Ctrl+R` to reload it. If the ap
 ![Modified UI](images/codelab-modified-ui.png)
 
 You can also see the change in the Chrome extensions list:
+
 ![Modified Extensions](images/codelab-extensions.png)
 
 If the list doesn't show the new names, press `Ctrl+R` to refresh it.
