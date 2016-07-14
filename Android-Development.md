@@ -10,7 +10,7 @@ After following the steps under "Building uProxy from source",
    * Linux: `adb` is available through your package manager.  For example, on Ubuntu run `apt-get install android-tools-adb`.
  1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from the git checkout root directory.
    * If this fails, set the `ANDROID_HOME` variable to the Android SDK path in your `.bashrc`, e.g. `export ANDROID_HOME=$HOME/Android/Sdk`
- 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html)
+ 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
    * Make sure the `ndk-build` binary is in your `PATH`.
 
 Then you can build the app using `grunt build_android`.  The output, a file ending
@@ -32,8 +32,8 @@ If you encounter an error or want to complete delete uProxy from your phone, you
 
 ## Installing on an Android emulator
 * Create a virtual device using the [Android Virtual Device
-Manager](http://developer.android.com/tools/devices/index.html) with an API of 21
-(Lollipop) or higher.
+Manager](http://developer.android.com/tools/devices/index.html) with an API of 23
+(Marshmallow) or higher.
 * Launch the emulator and check `adb devices` at the command line to
 make sure an emulator is running. 
 * Install the app from the command line with `adb install -r build/dev/uproxy/android/platforms/android/build/outputs/apk/android-debug.apk`. You should see `success` if the app is installed.
