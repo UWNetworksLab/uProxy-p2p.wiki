@@ -10,6 +10,8 @@ After following the steps under "Building uProxy from source",
    * Linux: `adb` is available through your package manager.  For example, on Ubuntu run `apt-get install android-tools-adb`.
  1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from the git checkout root directory.
    * If this fails, set the `ANDROID_HOME` variable to the Android SDK path in your `.bashrc`, e.g. `export ANDROID_HOME=$HOME/Android/Sdk`
+ 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html)
+   * Make sure the `ndk-build` binary is in your `PATH`.
 
 Then you can build the app using `grunt build_android`.  The output, a file ending
 in `.apk`, will appear in `build/dev/uproxy/android/platforms/android/build/outputs/apk/`.
