@@ -1,19 +1,20 @@
-uProxy can now be built as an Android App, using the Cordova Chrome Apps (CCA)
-tool, also known as the [Chrome Apps for Mobile Toolchain](https://github.com/MobileChromeApps/mobile-chrome-apps).
+uProxy can now be built as an Android app using the Cordova Chrome Apps (CCA) tool, a.k.a. [Chrome Apps for Mobile Toolchain](https://github.com/MobileChromeApps/mobile-chrome-apps).
 
 ## Environment Setup
-After following the steps under "Building uProxy from source",
- 1. Install the Android SDK.  The easiest way to get it is as part of [Android Studio](https://developer.android.com/sdk/index.html).
-   * *Linux-only* Add the Android tools to your path, e.g. by modifying your `.bashrc` to include `PATH=$PATH:$HOME/android-studio/tools`.
- 1. Install the `adb` tool.
-   * MacOS: `adb` is included with Android Studio.
+
+After building uProxy for desktop:
+
+ 1. Install the Android SDK. Since the command-line tools are largely unmaintained, the easiest way to get it is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK.
+   * *Linux* Add the Android tools to your path, e.g. `export PATH=$PATH:$HOME/android-studio/tools`.
+ 1. Install `adb`.
+   * OSX: `adb` is included with Android Studio.
    * Linux: `adb` is available through your package manager.  For example, on Ubuntu run `apt-get install android-tools-adb`.
- 1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from the git checkout root directory.
+ 1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from your git clone root directory.
    * If this fails, set the `ANDROID_HOME` variable to the Android SDK path in your `.bashrc`, e.g. `export ANDROID_HOME=$HOME/Android/Sdk`
  1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
    * Make sure the `ndk-build` binary is in your `PATH`.
 
-Then you can build the app using `grunt build_android`.  The output, a file ending
+Now, you can build the app using `grunt build_android`.  The output, a file ending
 in `.apk`, will appear in `build/dev/uproxy/android/platforms/android/build/outputs/apk/`.
 Depending on the build configuration, the file might be named `android-debug.apk`,
 `android-armv7-debug.apk`, etc..
