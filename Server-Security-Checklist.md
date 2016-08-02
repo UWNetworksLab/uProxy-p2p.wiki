@@ -1,7 +1,7 @@
 For any servers we run exposed to the Internet (e.g. Quiver):
 
 - Automate security updates
-- Designate admin(s) responsible for maintenance
+- Have designated admin(s) who are responsible
 - Set up fail2ban or other automated penetration detection and response
 - Set up automated monitoring of system resources and alerts when significant thresholds are reached
 - Make sure alerts (e.g. unattended-upgrade's "reboot required" emails) are delivered to admin(s) reliably (e.g. forward root's local Unix mail to their Gmail inbox)
