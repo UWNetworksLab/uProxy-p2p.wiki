@@ -4,15 +4,17 @@ uProxy can now be built as an Android app using the Cordova Chrome Apps (CCA) to
 
 After building uProxy for desktop:
 
- 1. Install the Android SDK. Since the command-line tools are largely unmaintained, the easiest way to get it is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK.
-   * *Linux* Add the Android tools to your path, e.g. `export PATH=$PATH:$HOME/android-studio/tools`.
+ 1. Install the Android SDK.
+    * Linux: Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK. Then add the Android tools to your path, e.g. `export PATH=$PATH:$HOME/android-studio/tools`.
+    * OS X: `brew install android-sdk`
+ 1. Set your `ANDROID_HOME` environment variable to the Android SDK path, e.g. run `export ANDROID_HOME=$HOME/Android/Sdk` and add it to your `.bashrc` (`/usr/local/opt/android-sdk` on OS X).
  1. Install `adb`.
-   * OSX: `adb` is included with Android Studio.
-   * Linux: `adb` is available through your package manager.  For example, on Ubuntu run `apt-get install android-tools-adb`.
+    * Linux: `adb` is available through your package manager. For example, on Ubuntu run `apt-get install android-tools-adb`.
+    * OS X: `adb` should have been installed by the `brew install android-sdk` step already. Make sure with `which adb`.
  1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from your git clone root directory.
-   * If this fails, set the `ANDROID_HOME` variable to the Android SDK path in your `.bashrc`, e.g. `export ANDROID_HOME=$HOME/Android/Sdk`
- 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
-   * Make sure the `ndk-build` binary is in your `PATH`.
+ 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html) (`brew install android-ndk` on OS X).
+ 1. Confirm that `ndk-build` is in your `PATH` with `which ndk-build`.
+ 1. Run the Android SDK Manager (e.g. invoke `android` at the command line) and ensure that "SDK Platform" is installed for **Android 6.0 (API 23)**. If you ended up with "SDK Platform" installed for Android 7.0 (API 24) only, you'll still need to install the 6.0/API 23 SDK Platform.
 
 Now, you can build the app using `grunt build_android`.  The output, a file ending
 in `.apk`, will appear in `build/dev/uproxy/android/platforms/android/build/outputs/apk/`.
