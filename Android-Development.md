@@ -4,6 +4,7 @@ uProxy can now be built as an Android app using the Cordova Chrome Apps (CCA) to
 
 After building uProxy for desktop:
 
+ 1. If on OS X, make sure you have Xcode 6.4 installed. **Xcode 7 will not work.**
  1. Install the Android SDK.
     * Linux: Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK. Then add the Android tools to your path, e.g. `export PATH=$PATH:$HOME/android-studio/tools`.
     * OS X: `brew install android-sdk`
