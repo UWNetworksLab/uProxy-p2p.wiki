@@ -18,7 +18,7 @@ After building uProxy for desktop:
  1. Run the Android SDK Manager (e.g. invoke `android` at the command line) and ensure that "SDK Platform" is installed for **Android 6.0 (API 23)**. If you ended up with "SDK Platform" installed for Android 7.0 (API 24) only, you'll still need to install the 6.0/API 23 SDK Platform.
 
 Now, you can build the app using `grunt build_android`.  The output, a file ending
-in `.apk`, will appear in `build/dev/uproxy/android/platforms/android/build/outputs/apk/`.
+in `.apk`, will appear in `build/src/android/platforms/android/build/outputs/apk/`.
 Depending on the build configuration, the file might be named `android-debug.apk`,
 `android-armv7-debug.apk`, etc..
 
@@ -27,7 +27,7 @@ Depending on the build configuration, the file might be named `android-debug.apk
 on your test phone, then connect it to your computer and accept the connection
 on the phone.
 * Then, on your computer, install the app on the phone using a command like
-`adb install -r build/dev/uproxy/android/platforms/android/build/outputs/apk/android-armv7-debug-unaligned.apk`. Make sure you don't have uProxy installed on the device already, or you'll get `Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]`.
+`adb install -r build/src/android/platforms/android/build/outputs/apk/android-armv7-debug-unaligned.apk`. Make sure you don't have uProxy installed on the device already, or you'll get `Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]`.
 * You may then launch the app from the phone. Rerunning this command should close the app
 and replace it with a new version, but will not overwrite saved state on the device.
 
