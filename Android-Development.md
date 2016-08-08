@@ -48,6 +48,7 @@ You can remotely debug the uProxy instance running on your Android device using 
 
 ![screenshot](http://i.imgur.com/Wbt3Xjc.png)
 
+![screenshot](http://i.imgur.com/7o1CjnY.png)
 
 ## Creating a Play Store release build
 Android app release builds must be signed.  To create a release build:
