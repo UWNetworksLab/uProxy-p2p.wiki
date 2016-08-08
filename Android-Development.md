@@ -6,7 +6,7 @@ After building uProxy for desktop:
 
  1. If on OS X, make sure you have Xcode 6.4 installed. **Xcode 7 will not work.**
  1. Install the Android SDK.
-    * Linux: Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK. Then add the Android tools to your path, e.g. `export PATH=$PATH:$HOME/android-studio/tools`.
+    * Linux: Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK.
     * OS X: `brew install android-sdk`
  1. Set your `ANDROID_HOME` environment variable to the Android SDK path, e.g. run `export ANDROID_HOME=$HOME/Android/Sdk` and add it to your `.bashrc` (`/usr/local/opt/android-sdk` on OS X).
  1. Install `adb`.
