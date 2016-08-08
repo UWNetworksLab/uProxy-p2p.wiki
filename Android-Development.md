@@ -43,6 +43,12 @@ make sure an emulator is running.
 * Install the app from the command line with `adb install -r build/dev/uproxy/android/platforms/android/build/outputs/apk/android-debug.apk`. You should see `success` if the app is installed.
 * You may then launch the app from the emulator.
 
+## Debugging
+You can remotely debug the uProxy instance running on your Android device using the Chrome Developer Tools on your desktop Chrome. Just go to chrome://inspect in Chrome, and click the "inspect" link corresponding to the uProxy app on your connected Android device:
+
+![screenshot](http://i.imgur.com/Wbt3Xjc.png)
+
+
 ## Creating a Play Store release build
 Android app release builds must be signed.  To create a release build:
  1. Get the appropriate `play_store_keys.p12` and `android-release-keys.properties` files, and symlink them into a `keys` directory in the git repo root.
