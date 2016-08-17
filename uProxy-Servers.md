@@ -1,20 +1,18 @@
-# uProxy Servers
-
-## Introduction
+# Introduction
 
 A uProxy server provides proxying services for the uProxy client. Think of it as headless uProxy;  a uProxy access point; a robot friend. It's an alternative to uProxy's original peer-to-peer concept.
 
 The server is provided as a set of Docker images and may be deployed manually, via shell scripts, on any Linux-based Docker system or on DigitalOcean via uProxy itself.
 
-## Install
+# Install
 
 From https://blog.uproxy.org/2016/02/get-access-24x7-through-your-own-uproxy.html:
 
 `curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
 
-## Design
+# Design
 
-### Overview
+## Overview
 
 A uProxy server consists of two Docker containers:
 
@@ -23,9 +21,9 @@ A uProxy server consists of two Docker containers:
 
 Zork is a headless uProxy client. It accepts commands, via telnet, on port 9000. It was originally developed as a testing tool; on cloud, Zork is configured to refuse connections from outside of `localhost` and sshd must be used to establish a secure tunnel to Zork (uProxy uses an SSH library to do just this).
 
-### Detailed design
+## Detailed design
 
-#### sshd
+### sshd
 
 The zork container is stateless and can be swapped/upgraded/etc. without disturbing access.
 
@@ -37,7 +35,7 @@ Installation-specific metadata exists on the sshd container:
 - `/login.sh`
 - `/home/getter/.ssh/authorized_keys`
 
-#### The client
+### The client
 
 The uProxy client uses the cloud social provider to access cloud servers. It accepts **cloud invitation URLs** which encode the following information:
 
@@ -57,11 +55,11 @@ In effect, the client runs this command:
 TODO: ssh tunnel command
 ```
 
-## Supported platforms
+# Supported platforms
 
 **Note:** Because the setup scripts run `iptables` to restrict access to port 9000 and because this command only exists on Linux systems, a secure cloud server can currently only be run on Linux. [more info](https://github.com/uProxy/uproxy/issues/2197)
 
-## Tips and Tricks
+# Tips and Tricks
 
 * Manual authorized_keys backup:
 docker cp uproxy-sshd:/home/getter/.ssh/authorized_keys .
