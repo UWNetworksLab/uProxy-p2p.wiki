@@ -45,9 +45,9 @@ Zork is a headless uProxy client. It accepts commands, via telnet, on port 9000.
 
 ## Detailed design
 
-### sshd
+### Server
 
-The zork container is stateless and can be swapped/upgraded/etc. without disturbing access.
+The Zork container is *stateless* and can be swapped/upgraded/etc. without disturbing access.
 
 Installation-specific metadata exists on the sshd container:
 
@@ -57,7 +57,7 @@ Installation-specific metadata exists on the sshd container:
 - `/login.sh`
 - `/home/getter/.ssh/authorized_keys`
 
-### The client
+### Client
 
 The uProxy client uses the cloud social provider to access cloud servers. It accepts **cloud invitation URLs** which encode the following information:
 
