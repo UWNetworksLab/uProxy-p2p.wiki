@@ -59,6 +59,16 @@ TODO: ssh tunnel command
 
 **Note:** Because the setup scripts run `iptables` to restrict access to port 9000 and because this command only exists on Linux systems, a secure cloud server can currently only be run on Linux. [more info](https://github.com/uProxy/uproxy/issues/2197)
 
+# Troubleshooting
+
+Install progress stuck at 50? The script is waiting for activity on the zork container's port 9000 (
+https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_cloud.sh#L146). SSH into your server and examine this command:
+```bash
+docker logs uproxy-zork
+```
+
+how to test an invite
+
 # Tips and Tricks
 
 * Manual authorized_keys backup:
