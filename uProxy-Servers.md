@@ -67,7 +67,9 @@ https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_clou
 docker logs uproxy-zork
 ```
 
-how to test an invite
+which ports need to be open (AWS): TCP port 5000, UDP ports 1025-65535
+
+TODO: which exact port range does WebRTC use?
 
 # Tips and Tricks
 
