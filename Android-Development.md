@@ -37,10 +37,10 @@ If you encounter an error or want to complete delete uProxy from your phone, you
 ## Installing on an Android emulator
 * Create a virtual device using the [Android Virtual Device
 Manager](http://developer.android.com/tools/devices/index.html) with an API of 23
-(Marshmallow) or higher.
+(Marshmallow) or higher. Choosing the same architecture as your host system for the CPU/ABI (e.g. x86_64) will result in faster emulation, but obfuscation will fail silently, and in one recent case uProxy wouldn't even start, so you may have to choose ARM and suffer with 10x slower emulation.
 * Launch the emulator and check `adb devices` at the command line to
 make sure an emulator is running. 
-* Install the app from the command line with `adb install -r build/dev/uproxy/android/platforms/android/build/outputs/apk/android-debug.apk`. You should see `success` if the app is installed.
+* Install the app from the command line with e.g. `adb install -r build/src/android/platforms/android/build/outputs/apk/android-armv7-debug.apk`. You should see `success` if the app is installed.
 * You may then launch the app from the emulator.
 
 ## Debugging
