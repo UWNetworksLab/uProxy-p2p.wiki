@@ -18,9 +18,19 @@ TODO: WebRTC's exact port range
 
 ## Steps
 
-From https://blog.uproxy.org/2016/02/get-access-24x7-through-your-own-uproxy.html:
+Run, as any user with access to the Docker daemon:
 
-`curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
+```bash
+curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh
+```
+
+## Troubleshooting
+
+Install progress stuck at 50? The script is waiting for activity on the zork container's port 9000 (
+https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_cloud.sh#L146). SSH into your server and examine this command:
+```bash
+docker logs uproxy-zork
+```
 
 # Design
 
@@ -65,14 +75,6 @@ Given an invitation URL, the client:
 In effect, the client runs this command:
 ```bash
 TODO: ssh tunnel command
-```
-
-# Troubleshooting
-
-Install progress stuck at 50? The script is waiting for activity on the zork container's port 9000 (
-https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_cloud.sh#L146). SSH into your server and examine this command:
-```bash
-docker logs uproxy-zork
 ```
 
 # Tips and Tricks
