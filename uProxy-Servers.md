@@ -4,7 +4,19 @@ A uProxy server provides proxying services for the uProxy client. Think of it as
 
 The server is provided as a set of Docker images and may be deployed manually, via shell scripts, on any Linux-based Docker system or on DigitalOcean via uProxy itself.
 
-# Install
+# Installation
+
+## Requirements
+
+- A Linux system (even though cloud servers run inside Docker containers, `iptables` is used to restrict access to TCP port 9000 [more info](https://github.com/uProxy/uproxy/issues/2197)).
+- A system with a public IP.
+- The following ports must be publically accessible:
+  - TCP port 5000
+  - UDP ports 1025-65535
+
+TODO: WebRTC's exact port range
+
+## Steps
 
 From https://blog.uproxy.org/2016/02/get-access-24x7-through-your-own-uproxy.html:
 
@@ -55,10 +67,6 @@ In effect, the client runs this command:
 TODO: ssh tunnel command
 ```
 
-# Supported platforms
-
-**Note:** Because the setup scripts run `iptables` to restrict access to port 9000 and because this command only exists on Linux systems, a secure cloud server can currently only be run on Linux. [more info](https://github.com/uProxy/uproxy/issues/2197)
-
 # Troubleshooting
 
 Install progress stuck at 50? The script is waiting for activity on the zork container's port 9000 (
@@ -66,10 +74,6 @@ https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_clou
 ```bash
 docker logs uproxy-zork
 ```
-
-which ports need to be open (AWS): TCP port 5000, UDP ports 1025-65535
-
-TODO: which exact port range does WebRTC use?
 
 # Tips and Tricks
 
