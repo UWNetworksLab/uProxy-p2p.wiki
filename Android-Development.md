@@ -41,7 +41,7 @@ Manager](http://developer.android.com/tools/devices/index.html) with an API of 2
 * Launch the emulator and check `adb devices` at the command line to
 make sure an emulator is running. 
 * Install the app from the command line with e.g. `adb install -r build/src/android/platforms/android/build/outputs/apk/android-armv7-debug.apk`. You should see `success` if the app is installed.
-* You may then launch the app from the emulator.
+* You may then launch the app from the emulator. If after the uProxy splash screen is shown, you get "Application Error: The connection to the server was unsuccessful. (file:///android_asset/www/plugins/cordova-plugin-chrome-apps-bootstrap/chromeapp.html)", just try opening uProxy again. Apparently there is a race condition that sometimes causes this error.
 
 ## Debugging
 You can remotely debug the uProxy instance running on your Android device using the Chrome Developer Tools on your desktop Chrome. Just go to chrome://inspect in Chrome, and click the "inspect" link corresponding to the uProxy app on your connected Android device:
