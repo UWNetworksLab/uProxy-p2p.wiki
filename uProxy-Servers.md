@@ -12,9 +12,9 @@ The server is provided as a set of Docker images and may be deployed manually, v
 - A system with a public IP.
 - The following ports must be publically accessible:
   - TCP port 5000
-  - UDP ports 1025-65535
+  - UDP ports 49152-65535
 
-TODO: WebRTC's exact port range
+*TODO:* What is WebRTC's exact port range? There are many informal references online to the [ephemeral port range](https://en.wikipedia.org/wiki/Ephemeral_port) 49152-65535.
 
 ## Steps
 
