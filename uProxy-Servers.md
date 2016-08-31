@@ -28,9 +28,13 @@ curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud
 
 Install progress stuck at 50? The script is waiting for activity on the zork container's port 9000 (
 https://github.com/uProxy/uproxy-docker/blob/master/testing/run-scripts/run_cloud.sh#L146). SSH into your server and examine this command:
+
 ```bash
 docker logs uproxy-zork
 ```
+The `uproxy-sshd` Docker container needs to access the `uproxy-zork` Docker container on port 9000. To ensure this is working:
+ * docker exec uproxy-sshd apt-get install -y telnet
+ * docker exec uproxy-sshd telnet zork 9000
 
 # Design
 
