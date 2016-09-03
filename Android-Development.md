@@ -20,7 +20,10 @@ After building uProxy for desktop:
 Now, you can build the app using `grunt build_android`.  The output, a file ending
 in `.apk`, will appear in `build/src/android/platforms/android/build/outputs/apk/`.
 Depending on the build configuration, the file might be named `android-debug.apk`,
-`android-armv7-debug.apk`, etc..
+`android-armv7-debug.apk`, etc.
+
+### Quick Build
+Currently `grunt build_android` can take 2-4 minutes to complete. Once it completes and you have an apk, if you only need to rebuild modified CCA files (e.g. html and typescript), you can run `grunt build_android_lite` and it should save some time (takes about a minute on my machine).
 
 ## Installing on an Android device
 * To install the app, first [Enable USB Debugging](http://developer.android.com/tools/device.html#device-developer-options)
