@@ -11,4 +11,5 @@ For any servers we run exposed to the Internet (e.g. Quiver):
 - Disable password-based SSH login
 - Drop packets originating from unrecognized networks, e.g. anything that isn't Google (so we can SSH in), and for Quiver anything that doesn't come from the CDN whose domain is being fronted
 - Set up mitigations for denial of service attacks
+- Set up a tool like https://github.com/google/grr
 - Make sure anyone whose DigitalOcean/AWS/etc account has access to the server has 2FA set up (or at least a strong password)
