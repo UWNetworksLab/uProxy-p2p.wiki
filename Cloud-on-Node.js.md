@@ -2,7 +2,7 @@
 
 # Introduction
 
-We'd like to run uProxy cloud servers on Node.js. This would eliminate the need to spin up the cloud server inside Firefox inside of a headless X server, (hopefully) allowing us run on much cheaper VMs. It's also just less crazy
+We'd like to run uProxy cloud servers on Node.js. This would eliminate the need to spin up the cloud server inside Firefox inside of a headless X server, (hopefully) allowing us run on much cheaper VMs. It's also just easier to understand and reason about and opens up a lot of possibilities for automated testing - basically, less crazy is good.
 
 # Background
 
