@@ -64,11 +64,7 @@ node examples/ping-pong-test.js
 
 ## stress
 
-This pumps 32MB of data through a datachannel. Copy it into `examples/` in your `node-webrtc` clone and run it like so:
-```bash
-mkfifo fifo
-node stress-send.js < fifo | /usr/bin/time -f %e node stress-receive.js  > fifo
-```
+This pumps 32MB of data through a datachannel. Copy it into `examples/` in your `node-webrtc` clone.
 
 ```js
 'use strict';
@@ -133,6 +129,12 @@ pc1.createOffer((offer) => {
 ```
 
 ## distributed stress
+
+Again, copy these two files into `examples/` in your `node-webrtc` clone. Run it like so:
+```bash
+mkfifo fifo
+node stress-send.js < fifo | /usr/bin/time -f %e node stress-receive.js  > fifo
+```
 
 ### stress-send.js
 
