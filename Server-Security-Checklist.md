@@ -2,6 +2,8 @@
 
 Guidelines for our public-facing, Ubuntu-like servers.
 
+**TODO: create a Docker baseimage with all this stuff baked in and switch to a cloud provider that lets us "run Docker containers as the host".**
+
 ## Login
 
 Add our public key to `/root/.ssh/authorized_keys`.
