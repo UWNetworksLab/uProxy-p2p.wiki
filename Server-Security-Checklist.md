@@ -30,9 +30,9 @@ Run this, answering "yes" (it will create `/etc/apt/apt.conf.d/20auto-upgrades`)
 dpkg-reconfigure --priority=low unattended-upgrades
 ```
 
-Uncomment this line in ` /etc/apt/apt.conf.d/50unattended-upgrades`:
+Add this line to ` /etc/apt/apt.conf.d/50unattended-upgrades`:
 ```
-//Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Automatic-Reboot "true";
 ```
 
 Tip: to trigger an update run:
