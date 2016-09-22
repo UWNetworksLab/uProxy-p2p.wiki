@@ -34,6 +34,10 @@ Add this line to ` /etc/apt/apt.conf.d/50unattended-upgrades`:
 ```
 Unattended-Upgrade::Automatic-Reboot "true";
 ```
+And uncomment out this line:
+```
+//Unattended-Upgrade::Mail "root";
+```
 
 Tip: to trigger an update run:
 ```
