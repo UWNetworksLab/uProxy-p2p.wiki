@@ -9,8 +9,8 @@
 <p> Installing Essential Packages </p>
 `sudo apt-get install build-essential -y`
 <p> Installing Dig </p>
-`sudo apt-get install dnsutils`
+`sudo apt-get install dnsutils -y`
 <p> Installing Screen </p>
-`sudo apt-get install screen`
+`sudo apt-get install screen -y`
 <p> Installing uProxy </p>
 `curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
