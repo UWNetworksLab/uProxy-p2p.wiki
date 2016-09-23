@@ -2,10 +2,8 @@
 `sudo su`
 <p> Changing Directory </p>
 `cd /`
-<p> Installing Updates </p>
-`apt-get update`
-<p> Installing Upgrades </p>
-`apt-get upgrade`
+<p> Installing Updates / Upgrade</p>
+`sudo apt-get dist-upgrade`
 <p> Installing Essential Packages </p>
 `sudo apt-get install build-essential`
 <p> Installing Dig </p>
