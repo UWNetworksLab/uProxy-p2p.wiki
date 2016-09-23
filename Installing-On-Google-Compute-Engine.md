@@ -7,7 +7,7 @@
 `apt-get update && sudo apt-get upgrade -y`
 `apt-get install -f`
 <p> Installing Essential Packages </p>
-`sudo apt-get install build-essential`
+`sudo apt-get install build-essential -y`
 <p> Installing Dig </p>
 `sudo apt-get install dnsutils`
 <p> Installing Screen </p>
