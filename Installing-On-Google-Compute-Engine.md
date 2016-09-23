@@ -3,7 +3,10 @@
 <p> Changing Directory </p>
 `cd /`
 <p> Installing Updates / Upgrade</p>
-`sudo apt-get dist-upgrade`
+`dpkg --configure -a`
+`apt-get update && sudo apt-get upgrade -y`
+`apt-get update && sudo apt-get upgrade -y`
+`apt-get install -f`
 <p> Installing Essential Packages </p>
 `sudo apt-get install build-essential`
 <p> Installing Dig </p>
