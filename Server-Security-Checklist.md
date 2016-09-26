@@ -56,6 +56,7 @@ unattended-upgrade -d
 - Set up mitigations for denial of service attacks
 - Set up a tool like https://github.com/google/grr
 - Make sure anyone whose DigitalOcean/AWS/etc account has access to the server has 2FA set up (or at least a strong password)
+- Set up 2FA on the servers. Rotate root passwords periodically.
 
 ## Inspiration
 
