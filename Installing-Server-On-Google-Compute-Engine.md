@@ -3,8 +3,11 @@
 <p> Changing Directory </p>
 `cd /`
 <p> Installing Updates / Upgrade</p>
-`dpkg --configure -a`
+#Configure
+`dpkg --configure -a
+#Getting Update And Upgrade
 `apt-get update && sudo apt-get upgrade -y`
+#Fixing Broken Dependence
 `apt-get install -f`
 <p> Installing Essential Packages </p>
 `sudo apt-get install build-essential -y`
