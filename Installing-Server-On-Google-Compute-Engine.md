@@ -1,10 +1,10 @@
-<p> Switch To Root </p>
+<p>Switch To Root </p>
 `sudo su`
 <p> Changing Directory </p>
 `cd /`
 <p> Installing Updates / Upgrade</p>
 #Configure
-`dpkg --configure -a
+`dpkg --configure -a`
 #Getting Update And Upgrade
 `apt-get update && sudo apt-get upgrade -y`
 #Fixing Broken Dependence
