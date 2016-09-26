@@ -1,19 +1,18 @@
-<p>Switch To Root </p>
+#Switch To Root
 `sudo su`
-<p> Changing Directory </p>
+#Changing Directory
 `cd /`
-<p> Installing Updates / Upgrade</p>
 #Configure
 `dpkg --configure -a`
 #Getting Update And Upgrade
 `apt-get update && sudo apt-get upgrade -y`
 #Fixing Broken Dependence
 `apt-get install -f`
-<p> Installing Essential Packages </p>
+#Installing Essential Packages
 `sudo apt-get install build-essential -y`
-<p> Installing Dig </p>
+#Installing Dig
 `sudo apt-get install dnsutils -y`
-<p> Installing Screen </p>
+#Installing Screen
 `sudo apt-get install screen -y`
-<p> Installing uProxy </p>
+#Installing uProxy
 `curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
