@@ -14,5 +14,7 @@
 `sudo apt-get install dnsutils -y`
 #Installing Screen
 `sudo apt-get install screen -y`
+#Auto Remove Unused Dependence
+`apt-get autoremove`
 #Installing uProxy
 `curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
