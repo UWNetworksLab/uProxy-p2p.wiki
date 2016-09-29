@@ -1,3 +1,5 @@
+#Operating System
+>Debian
 #Switch To Root
 `sudo su`
 #Changing Directory
