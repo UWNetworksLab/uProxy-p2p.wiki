@@ -1,5 +1,3 @@
-## TODO
-
 - Have designated admin(s) who are responsible
 - Set up fail2ban or other automated penetration detection and response
 - Set up automated monitoring of system resources and alerts when significant thresholds are reached
