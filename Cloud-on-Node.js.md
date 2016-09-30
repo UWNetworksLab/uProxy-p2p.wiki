@@ -1,5 +1,3 @@
-
-
 # Introduction
 
 We'd like to run uProxy cloud servers on Node.js. This would eliminate the need to spin up the cloud server inside Firefox inside of a headless X server, (hopefully) allowing us run on much cheaper VMs. It's also just easier to understand and reason about and opens up a lot of possibilities for automated testing - basically, less crazy is good.
@@ -156,6 +154,14 @@ Again, copy these two files into `examples/` in your `node-webrtc` clone. Run it
 mkfifo fifo
 node stress-send.js < fifo | /usr/bin/time -f %e node stress-receive.js  > fifo
 ```
+
+On Docker:
+```bash
+docker run --rm -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-send.js < fifo | /usr/bin/time -f %e docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
+```
+
+TODO: add latency - but tc with Docker is a **real pain** to do in a one-liner
+
 
 ### stress-send.js
 
