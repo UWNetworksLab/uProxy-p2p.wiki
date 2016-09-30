@@ -157,10 +157,18 @@ node stress-send.js < fifo | /usr/bin/time -f %e node stress-receive.js  > fifo
 
 On Docker:
 ```bash
-docker run --rm -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-send.js < fifo | /usr/bin/time -f %e docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
+docker run --rm -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-send.js < fifo | \
+/usr/bin/time -f %e \
+docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
 ```
 
-TODO: add latency - but tc with Docker is a **real pain** to do in a one-liner
+Adding latency is a **real pain in Docker**. Something like this should work but it freezes after a few moments:
+```bash
+docker run --rm --privileged -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:6 \
+bash -c 'tc qdisc add dev eth0 root netem delay 10ms && node examples/stress-send.js' < fifo | \
+/usr/bin/time -f %e \
+docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
+```
 
 
 ### stress-send.js
