@@ -22,7 +22,7 @@ node  build/src/lib/samples/simple-socks-node
 Zork is what powers cloud servers - cool, we built a [Docker image](https://hub.docker.com/r/uproxy/node-stable/) and now you can easily run a Node.js-based uProxy cloud server: (add `-d localhost` for testing on your workstation)
 ```bash
 git clone https://github.com/uProxy/uproxy-docker.git
-cd uproxy-docker/testing/run_scripts
+cd uproxy-docker/testing/run-scripts
 ./run_cloud.sh -z uproxy/node-stable
 ```
 **TODO: add -z to [our installer](https://github.com/uProxy/uproxy-docker/blob/master/install-cloud.sh)**
