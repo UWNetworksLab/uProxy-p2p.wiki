@@ -46,19 +46,40 @@ wrtc relies on pre-built WebRTC libraries: it uses [build-webrtc](https://github
 
 Here's how to `npm install` `wrtc` against **your own** build of `build-webrtc`:
 ```
-Steps:
+##
+## build-webrtc
+##
+
 cd ~/src
-git clone git@github.com:markandrus/build-webrtc.git
+git clone https://github.com/markandrus/build-webrtc.git
 cd build-webrtc
-<add any patches, e.g. https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952 for linux>
+
+# apply this patch to jakelib/environment.js:
+#   https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952
+
+##
+## node-webrtc
+##
+
 cd ~/src
-git clone git@github.com:js-platform/node-webrtc.git
+git clone https://github.com/js-platform/node-webrtc.git
 cd node-webrtc
 export SKIP_DOWNLOAD=true
 export BUILD_WEBRTC_DEPENDENCY=~/src/build-webrtc/
+
+# apply https://github.com/js-platform/node-webrtc/pull/287:
+#   git fetch origin pull/287/head:fake_audio_device
+#   git checkout fake_audio_device
+#   git merge develop
+
+# on docker you need to run this:
+#   echo 'unsafe-perm = true' > /root/.npmrc
 npm install
+
 node examples/ping-pong-test.js
 ```
+
+(find more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
 
 # Tools
 
