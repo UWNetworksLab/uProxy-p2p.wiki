@@ -1,22 +1,22 @@
 #Operating System
 ### Debian
-#Switch To Root
+## Switch To Root
 `sudo su`
-#Changing Directory
+## Changing Directory
 `cd /`
-#Configure
+## Configure
 `dpkg --configure -a`
-#Getting Update And Upgrade
+## Getting Update And Upgrade
 `apt-get update && sudo apt-get upgrade -y`
-#Fixing Broken Dependence
+## Fixing Broken Dependence
 `apt-get install -f`
-#Installing Essential Packages
+## Installing Essential Packages
 `sudo apt-get install build-essential -y`
-#Installing Dig
+## Installing Dig
 `sudo apt-get install dnsutils -y`
-#Installing Screen
+## Installing Screen
 `sudo apt-get install screen -y`
-#Auto Remove Unused Dependence
+## Auto Remove Unused Dependence
 `apt-get autoremove`
-#Installing uProxy
+## Installing uProxy
 `curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
