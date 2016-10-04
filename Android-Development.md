@@ -1,43 +1,64 @@
-uProxy can now be built as an Android app using the Cordova Chrome Apps (CCA) tool, a.k.a. [Chrome Apps for Mobile Toolchain](https://github.com/MobileChromeApps/mobile-chrome-apps).
+uProxy can now be built for Android using the Cordova Chrome Apps (CCA) tool, a.k.a. [Chrome Apps for Mobile Toolchain](https://github.com/MobileChromeApps/mobile-chrome-apps).
 
-## Environment Setup
+## Build
 
-After building uProxy for desktop:
+### The fast way
 
- 1. If on OS X, make sure you have Xcode 6.4 installed. **Xcode 7 will not work.**
- 1. Install the Android SDK.
-    * Linux: Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install an SDK.
-    * OS X: `brew install android-sdk`
- 1. Set your `ANDROID_HOME` environment variable to the Android SDK path, e.g. run `export ANDROID_HOME=$HOME/Android/Sdk` and add it to your `.bashrc` (`/usr/local/opt/android-sdk` on OS X).
- 1. Install `adb`.
-    * Linux: `adb` is available through your package manager. For example, on Ubuntu run `apt-get install android-tools-adb`.
-    * OS X: `adb` should have been installed by the `brew install android-sdk` step already. Make sure with `which adb`.
+Use our Android Docker image:
+
+```
+./tools/build_env/build_env.sh -v android npm run grunt build_android
+```
+
+**Note:** Subsequent builds can be sped up with `grunt build_android_lite`. Use this if you've only changed HTML and TypeScript.
+
+### The long way
+
+#### OSX
+
+ * You need Xcode 6.4 (**7 will not work!**).
+ * Things are easy for Homebrew users: `brew install android-sdk android-ndk`
+ * If you don't have Homebrew, you will need to:
+   * install the [Android SDK](https://developer.android.com/studio/index.html#downloads)
+   * set the `ANDROID_HOME` environment variable to Android SDK's path, e.g. `export ANDROID_HOME=/usr/local/opt/android-sdk` (you may want to persist this in your `.bashrc`)
+   * install the [Android NDK](https://developer.android.com/ndk/guides/setup.html)
+
+#### Linux
+
+ * Install the [Android SDK](https://developer.android.com/studio/index.html#downloads).
+   * **Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install the SDK.**
+ * Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
+   * Add `ndk-build` to your `PATH`.
+
+Lastly, we need to install version 23 of the API (at the time of writing, only the latest, i.e. 24, is included at install time). Open Android SDK Manager (or run `android` at the command line) and ensure that "SDK Platform" is installed for **Android 6.0 (API 23)**.
+
+Now, you can build the app with `grunt build_android`.
+
+#### Troubleshooting
+
  1. Confirm that your `cca` package is ready by running `node_modules/.bin/cca checkenv` from your git clone root directory.
- 1. Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html) (`brew install android-ndk` on OS X).
  1. Confirm that `ndk-build` is in your `PATH` with `which ndk-build`.
- 1. Run the Android SDK Manager (e.g. invoke `android` at the command line) and ensure that "SDK Platform" is installed for **Android 6.0 (API 23)**. If you ended up with "SDK Platform" installed for Android 7.0 (API 24) only, you'll still need to install the 6.0/API 23 SDK Platform.
 
-Now, you can build the app using `grunt build_android`.  The output, a file ending
-in `.apk`, will appear in `build/src/android/platforms/android/build/outputs/apk/`.
-Depending on the build configuration, the file might be named `android-debug.apk`,
-`android-armv7-debug.apk`, etc.
+## Install
 
-### Quick Build
-Currently `grunt build_android` can take 2-4 minutes to complete. Once it completes and you have an apk, if you only need to rebuild modified CCA files (e.g. html and typescript), you can run `grunt build_android_lite` and it should save some time (takes about a minute on my machine).
+The built output should be in `build/src/android/platforms/android/build/outputs/apk/`.
 
-## Installing on an Android device
-* To install the app, first [Enable USB Debugging](http://developer.android.com/tools/device.html#device-developer-options)
-on your test phone, then connect it to your computer and accept the connection
-on the phone.
-* Then, on your computer, install the app on the phone using a command like
-`adb install -r build/src/android/platforms/android/build/outputs/apk/android-armv7-debug-unaligned.apk`. Make sure you don't have uProxy installed on the device already, or you'll get `Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]`.
-* You may then launch the app from the phone. Rerunning this command should close the app
-and replace it with a new version, but will not overwrite saved state on the device.
+### For reals
 
-If you encounter an error or want to complete delete uProxy from your phone, you can do so via
-`Settings -> Apps -> uProxy`, which as a button labeled "Uninstall for all users".
+You'll need the `adb` tool. On OSX, it's included with the Android SDK; on Linux, try `apt-get install android-tools-adb`.
 
-## Installing on an Android emulator
+ * On your phone, [enable USB debugging](http://developer.android.com/tools/device.html#device-developer-options).
+ * Connect your phone to your computer, accepting the connection if necessary.
+ * On your computer, upload the app to the phone using a command like
+`adb install -r build/src/android/platforms/android/build/outputs/apk/android-armv7-debug.apk`.
+
+#### Troubleshooting
+
+You may see an error if uProxy is already installed. If so, try first removing it by via
+`Settings -> Apps -> uProxy`.
+
+### Emulation
+
 * Create a virtual device using the [Android Virtual Device
 Manager](http://developer.android.com/tools/devices/index.html) with an API of 23
 (Marshmallow) or higher. Choosing the same architecture as your host system for the CPU/ABI (e.g. x86_64) will result in faster emulation, but obfuscation will fail silently, and in one recent case uProxy wouldn't even start, so you may have to choose ARM and suffer with 10x slower emulation.
@@ -47,6 +68,7 @@ make sure an emulator is running.
 * You may then launch the app from the emulator. If after the uProxy splash screen is shown, you get "Application Error: The connection to the server was unsuccessful. (file:///android_asset/www/plugins/cordova-plugin-chrome-apps-bootstrap/chromeapp.html)", just try opening uProxy again. Apparently there is a race condition that sometimes causes this error.
 
 ## Debugging
+
 You can remotely debug the uProxy instance running on your Android device using the Chrome Developer Tools on your desktop Chrome. Just go to chrome://inspect in Chrome, and click the "inspect" link corresponding to the uProxy app on your connected Android device:
 
 ![screenshot](http://i.imgur.com/Wbt3Xjc.png)
