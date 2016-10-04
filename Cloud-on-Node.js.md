@@ -83,6 +83,14 @@ npm install
 node examples/ping-pong-test.js
 ```
 
+If you're building on base Ubuntu 16.04 here are some packages you may need to install first:
+```
+apt install -y git build-essentials
+wget  -qO- https://deb.nodesource.com/setup_4.x | bash
+apt install -y nodejs
+npm install -g npm
+```
+
 (find more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
 
 # Tools
