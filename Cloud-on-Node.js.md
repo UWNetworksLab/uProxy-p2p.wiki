@@ -85,7 +85,7 @@ node examples/ping-pong-test.js
 
 If you're building on base Ubuntu 16.04 here are some packages you may need to install first:
 ```
-apt install -y git build-essentials
+apt install -y git build-essential
 wget  -qO- https://deb.nodesource.com/setup_4.x | bash
 apt install -y nodejs
 npm install -g npm
