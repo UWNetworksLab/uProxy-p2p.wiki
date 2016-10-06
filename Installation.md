@@ -22,3 +22,28 @@ If you'd still like to install uProxy for Chrome via GitHub, please follow these
 1. Don't forget to check https://github.com/uProxy/uproxy/releases/latest regularly to see if a new version of uProxy is available, as Chrome will not be able to keep uProxy up-to-date automatically when installed via GitHub.
 
 Hope this helps, and if you have any trouble, as always, please feel free to [let us know](https://www.uproxy.org/discuss.html).
+
+
+#Operating System
+## Debian / Ubuntu
+### Switch To Root
+`sudo su`
+### Changing Directory
+`cd /`
+### Configure
+`dpkg --configure -a`
+### Getting Update And Upgrade
+`apt-get update && sudo apt-get upgrade -y`
+### Fixing Broken Dependence
+`apt-get install -f`
+### Installing Essential Packages
+`sudo apt-get install build-essential -y`
+### Installing Dig
+`sudo apt-get install dnsutils -y`
+### Installing Screen
+`sudo apt-get install screen -y`
+### Auto Remove Unused Dependence
+`apt-get autoremove`
+### Installing uProxy
+`curl https://raw.githubusercontent.com/uProxy/uproxy-docker/master/install-cloud.sh | sh`
+
