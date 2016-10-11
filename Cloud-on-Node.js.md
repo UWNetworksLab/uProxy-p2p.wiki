@@ -58,7 +58,7 @@ cd ~/src
 git clone https://github.com/markandrus/build-webrtc.git
 cd build-webrtc
 
-# apply this patch to jakelib/environment.js:
+# PATCH #1 (jakelib/environment.js):
 #   https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952
 
 ##
@@ -71,24 +71,24 @@ cd node-webrtc
 export SKIP_DOWNLOAD=true
 export BUILD_WEBRTC_DEPENDENCY=~/src/build-webrtc/
 
-# apply https://github.com/js-platform/node-webrtc/pull/287:
+# PATCH #2
 #   git fetch origin pull/287/head:fake_audio_device
 #   git checkout fake_audio_device
 #   git merge develop
 
-# on docker you need to run this:
+# IF YOU ARE RUNNING AS ROOT:
 #   echo 'unsafe-perm = true' > /root/.npmrc
+
+# more build reqs:
+#   apt-get install -y make git python binutils g++
+
 npm install
+```
 
+Aaaaaaaaaaaaaaaaand then:
+
+```
 node examples/ping-pong-test.js
-```
-
-If you're building on base Ubuntu 16.04 here are some packages you may need to install first:
-```
-apt install -y git build-essential
-wget  -qO- https://deb.nodesource.com/setup_4.x | bash
-apt install -y nodejs
-npm install -g npm
 ```
 
 (find more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
@@ -176,14 +176,15 @@ docker run --rm -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:
 docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
 ```
 
-Adding latency is a **real pain in Docker**. Something like this should work but it freezes after a few moments:
-```bash
-docker run --rm --privileged -i --name=stress-send -v ~/wrtc/node-webrtc:/work -w /work node:6 \
-bash -c 'tc qdisc add dev eth0 root netem delay 10ms && node examples/stress-send.js' < fifo | \
-/usr/bin/time -f %e \
-docker run --rm -i --name=stress-receive -v ~/wrtc/node-webrtc:/work -w /work node:6 node examples/stress-receive.js > fifo
-```
+### Simulating latency
 
+It's a real pain to configure an individual container's network interface; try just configuring the `docker0` virtual bridge:
+
+```
+tc qdisc change dev docker0 root netem delay 100ms
+tc qdisc show docker0
+tc qdisc del dev docker0 root
+```
 
 ### stress-send.js
 
