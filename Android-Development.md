@@ -30,11 +30,16 @@ Use our Android Docker image:
  * Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
    * Add `ndk-build` to your `PATH`.
 
-Lastly, we need to install version 23 of the API (at the time of writing, only the latest, i.e. 24, is included at install time). Open Android SDK Manager:
+Lastly, we need to install some Android libraries. Open Android SDK Manager:
 
     $ANDROID_HOME/tools/android update sdk
 
-Ensure that "SDK Platform" is installed for **Android 6.0 (API 23)**.
+Install these libraries:
+
+* Android 6.0 (API 23) (you can ignore the TV and Wear libraries)
+* Extras
+  * Google Play services
+  * Google Repository
 
 Now, you can build the app with `grunt build_android`.
 
