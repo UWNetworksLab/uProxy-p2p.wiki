@@ -25,21 +25,26 @@ Use our Android Docker image:
 
 #### Linux
 
- * Install the [Android SDK](https://developer.android.com/studio/index.html#downloads).
-   * **Since the command-line tools are largely unmaintained, the easiest way to get them is as part of [Android Studio](https://developer.android.com/sdk/index.html). Download the installer and start Android Studio; on first run, it will prompt you to install the SDK.**
- * Install the [Android NDK](https://developer.android.com/ndk/guides/setup.html).
-   * Add `ndk-build` to your `PATH`.
+* Install the Android SDK:
+  * Open [the downloads page](https://developer.android.com/studio/index.html#downloads) and search for "just the command line tools".
+  * Download the `.tgz`.
+  * Extract the `.tgz`, e.g. `cd ~/Downloads && tar xvzf android-sdk*.tgz`
+  * Set `ANDROID_HOME`, e.g. `export ANDROID_HOME=~/Downloads/android-sdk-linux`
+* Install the Android NDK:
+  * Open [the downloads page](https://developer.android.com/ndk/guides/setup.html).
+  * Download the `.zip`.
+  * Extract the `.zip`, e.g. `cd ~/Downloads && tar xvzf android-ndk*.zip`
+  * Add `ndk-build` to your `PATH`, e.g. `export PATH=~/Downloads/android-ndk-r13:$PATH`
 
-Lastly, we need to install some Android libraries. Open Android SDK Manager:
-
-    $ANDROID_HOME/tools/android update sdk
-
-Install these libraries:
-
-* Android 6.0 (API 23) (you can ignore the TV and Wear libraries)
-* Extras
-  * Google Play services
-  * Google Repository
+We need to install some Android libraries:
+* Open Android SDK Manager: `$ANDROID_HOME/tools/android update sdk`
+* Install these libraries:
+  * Android 6.0 (API 23)
+    * SDK Platform
+  * Extras
+    * Android Support Repository
+    * Google Play services
+    * Google Repository
 
 Now, you can build the app with `grunt build_android`.
 
