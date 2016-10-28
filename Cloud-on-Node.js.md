@@ -49,27 +49,43 @@ cd uproxy-docker/testing/run-scripts
 
 Here's how to make a custom `wrtc` build which will **work on Linux and run on Docker**:
 
+TO LAUNCH A DOCKER SESSION IN WHICH TO BUILD WRTC:
+```
+docker run --rm -ti -v $PWD:/work -w /work ubuntu:yakkety
+
+apt-get update
+apt-get install -y curl
+curl -sL https://deb.nodesource.com/setup_6.x | bash -
+apt-get install -y nodejs
+npm install -g yarn
+
+apt-get install -y make git python binutils g++
+```
+
+ALSO SEEMS LIKE IF YOU ARE RUNNING ON DOCKER YOU NEED:
+```
+apt-get install -y alsa-base pulseaudio
+```
+
 ```
 ##
 ## build-webrtc
 ##
-
-cd ~/src
 git clone https://github.com/markandrus/build-webrtc.git
 cd build-webrtc
 
-# PATCH #1 (jakelib/environment.js):
-#   https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952
+# PATCH #1 (https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952)
+#   edit jakelib/environment.js and add:
+#     'include_pulse_audio=0',
+#     'include_internal_video_render=0'
 
 ##
 ## node-webrtc
 ##
-
-cd ~/src
 git clone https://github.com/js-platform/node-webrtc.git
 cd node-webrtc
 export SKIP_DOWNLOAD=true
-export BUILD_WEBRTC_DEPENDENCY=~/src/build-webrtc/
+export BUILD_WEBRTC_DEPENDENCY=/work/build-webrtc/
 
 # PATCH #2
 #   git fetch origin pull/287/head:fake_audio_device
@@ -79,13 +95,10 @@ export BUILD_WEBRTC_DEPENDENCY=~/src/build-webrtc/
 # IF YOU ARE RUNNING AS ROOT:
 #   echo 'unsafe-perm = true' > /root/.npmrc
 
-# more build reqs:
-#   apt-get install -y make git python binutils g++
-
 npm install
 ```
 
-Aaaaaaaaaaaaaaaaand then:
+Aaaaaaaaaaaaaaaaand finally:
 
 ```
 node examples/ping-pong-test.js
