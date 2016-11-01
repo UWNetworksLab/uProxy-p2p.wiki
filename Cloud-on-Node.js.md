@@ -96,6 +96,9 @@ export BUILD_WEBRTC_DEPENDENCY=/work/build-webrtc/
 #   echo 'unsafe-perm = true' > /root/.npmrc
 
 npm install
+
+# cleanup:
+rm -fR node_modules/build-webrtc third_party
 ```
 
 Aaaaaaaaaaaaaaaaand finally:
