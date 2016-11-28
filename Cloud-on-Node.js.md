@@ -49,21 +49,7 @@ git checkout fake_audio_device
 git merge develop
 ```
 
-Now, we're ready to build.
-
-First, if you plan to run on a Docker container, here's the commands and dependencies you'll need:
-
-```
-docker run --rm -ti -v $PWD:/work -w /work ubuntu:yakkety
-apt-get update
-apt-get install -y curl make git python binutils g++ alsa-base pulseaudio
-curl -sL https://deb.nodesource.com/setup_6.x | bash -
-apt-get install -y nodejs
-npm install -g yarn
-echo 'unsafe-perm = true' > /root/.npmrc
-```
-
-Second, actually run the build:
+Now, we're ready to build:
 
 ```
 cd node-webrtc
@@ -83,6 +69,20 @@ rm -fR node_modules/build-webrtc third_party
 ```
 
 (more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
+
+### Building on and for Docker
+
+Here are the commands and dependencies you'll need:
+
+```
+docker run --rm -ti -v $PWD:/work -w /work ubuntu:yakkety
+apt-get update
+apt-get install -y curl make git python binutils g++ alsa-base pulseaudio
+curl -sL https://deb.nodesource.com/setup_6.x | bash -
+apt-get install -y nodejs
+npm install -g yarn
+echo 'unsafe-perm = true' > /root/.npmrc
+```
 
 ## Simple SOCKS
 
