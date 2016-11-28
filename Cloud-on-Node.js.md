@@ -86,12 +86,10 @@ echo 'unsafe-perm = true' > /root/.npmrc
 
 ## Simple SOCKS
 
-Find your `uproxy` repo and run:
-
-```
-grunt simpleSocks
-node build/src/lib/samples/simple-socks-node
-```
+* Find your `uproxy` repo.
+* Copy the `node-webrtc` from the previous step in `node_modules/wrtc`.
+* `grunt simpleSocks`
+* `node build/src/lib/samples/simple-socks-node`
 
 ## Zork
 
