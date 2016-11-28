@@ -1,10 +1,10 @@
 # Introduction
 
-We'd like to run uProxy cloud servers on Node.js because it will be **cheaper** and **simpler** than running Firefox inside a headless X server.
+We'd like to run uProxy cloud servers on Node.js because it will be **cheaper** and **simpler** than running inside Firefox on a (headless) X server.
 
 # Background
 
-[freedom-for-node](https://github.com/freedomjs/freedom-for-node) provides [core.rtcpeerconnection](https://github.com/freedomjs/freedom/blob/master/interface/core.peerconnection.json) with the help of something called [wrtc](https://www.npmjs.com/package/wrtc). `wrtc` is a thin layer (as are several other WebRTC-on-Node.js-type NPMs) over something called [build-webrtc](https://github.com/markandrus/build-webrtc). `build-webrtc` just makes it easy to compile libwebrtc in Node.js.
+[freedom-for-node](https://github.com/freedomjs/freedom-for-node) provides [core.rtcpeerconnection](https://github.com/freedomjs/freedom/blob/master/interface/core.peerconnection.json) with the help of something called [wrtc](https://www.npmjs.com/package/wrtc). `wrtc` is a thin layer (as are several other WebRTC-on-Node.js-type NPMs) over something called [build-webrtc](https://github.com/markandrus/build-webrtc) which makes it possible to compile [WebRTC](https://chromium.googlesource.com/external/webrtc) for Node.js.
 
 This has enabled uProxy to include two sample apps that run in Node.js:
 - [Simple SOCKS](https://github.com/uProxy/uproxy/blob/master/src/lib/simple-socks/freedom-module.ts)
@@ -12,25 +12,27 @@ This has enabled uProxy to include two sample apps that run in Node.js:
 
 Great, right? Unfortunately, there are two major problems:
  1. it's slow as hell: [~25% of Firefox's throughput](https://github.com/uProxy/uproxy/issues/2631)
- 1. it's affected much more by high latency between each peer than either Chrome or Firefox - [>66% slowdown when that latency rises to ~150ms](https://github.com/uProxy/uproxy/issues/2612)
+ 1. it's affected much more by latency than either Chrome or Firefox - [>66% slowdown when that latency rises to ~150ms](https://github.com/uProxy/uproxy/issues/2612)
 
-That latency issue is **doubly** puzzling because uProxy made changes to Chrome in 2015 to improve throughput in the presence of high latency between peers - and `wrtc` is built from the same source.
+The latency issue is **doubly** puzzling because uProxy made changes to Chrome in 2015 to improve throughput in the presence of high latency between peers - and `wrtc` is built from the same source.
 
 # Status
 
- * `wrtc` is super temperamental: it only supports a couple of architectures out of the box and some patching is required to make it run on Linux and Docker. Fortunately, we can make custom `wrtc` builds.
- * Regarding a fix for the actual problem, our best theory right now surrounds Node.js' threadpools: https://github.com/uProxy/uproxy/issues/2612#issuecomment-244219541
+ * `wrtc` is temperamental: it only supports a couple of architectures out of the box and some patching is required to make it run on Linux and Docker.
+ * Regarding latency, our best theory right now surrounds Node.js' threadpools: https://github.com/uProxy/uproxy/issues/2612#issuecomment-244219541
 
 # Setup
 
 ## Simple SOCKS
 
+**NOTE: This only works if `wrtc` supports your platform out of the box (some older Ubuntu distributions and versions of OSX). See below for how to make a custom `wrtc` build.**
+
 ```
 git clone https://github.com/uProxy/uproxy.git
 cd uproxy
-npm install
+yarn
 grunt simpleSocks
-node  build/src/lib/samples/simple-socks-node
+node build/src/lib/samples/simple-socks-node
 ```
 
 ## Zork
