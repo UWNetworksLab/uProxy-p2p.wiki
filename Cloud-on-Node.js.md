@@ -21,23 +21,81 @@ The latency issue is **doubly** puzzling because uProxy made changes to Chrome i
  * `wrtc` is temperamental: it only supports a couple of architectures out of the box and some patching is required to make it run on Linux and Docker.
  * Regarding latency, our best theory right now surrounds Node.js' threadpools: https://github.com/uProxy/uproxy/issues/2612#issuecomment-244219541
 
-# Setup
+# HOWTO
+
+## Build WebRTC for Node.js
+
+Unless you're one of a handful of supported Linux distributions or older version of OSX, you'll first need to compile the `wrtc` module for your platform. We'll need to check out two Github repos, make some patches, and compile WebRTC. The whole process takes at least ~15GB of disk space and ~30 minutes.
+
+**TODO: wrtc does work on some older Ubuntu Docker images, figure out which ones**
+
+First, checkout the repos:
+```
+git clone https://github.com/markandrus/build-webrtc.git
+git clone https://github.com/js-platform/node-webrtc.git
+```
+
+Next, apply some patches:
+
+* Add the following to `GYP_DEFINES` in `build-webrtc/jakelib/environment.js` (from https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952):
+```
+'include_pulse_audio=0',
+'include_internal_video_render=0'
+```
+* `cd` to the folder containing `node-webrtc` and patch in https://github.com/js-platform/node-webrtc/pull/287:
+```
+git fetch origin pull/287/head:fake_audio_device
+git checkout fake_audio_device
+git merge develop
+```
+
+Now, we're ready to build.
+
+First, if you plan to run on a Docker container, here's the commands and dependencies you'll need:
+
+```
+docker run --rm -ti -v $PWD:/work -w /work ubuntu:yakkety
+apt-get update
+apt-get install -y curl make git python binutils g++ alsa-base pulseaudio
+curl -sL https://deb.nodesource.com/setup_6.x | bash -
+apt-get install -y nodejs
+npm install -g yarn
+echo 'unsafe-perm = true' > /root/.npmrc
+```
+
+Second, actually run the build:
+
+```
+cd node-webrtc
+export SKIP_DOWNLOAD=true
+export BUILD_WEBRTC_DEPENDENCY=/work/build-webrtc/
+npm install
+```
+
+To test:
+```
+node examples/ping-pong-test.js
+```
+
+Cleanup:
+```
+rm -fR node_modules/build-webrtc third_party
+```
+
+(more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
 
 ## Simple SOCKS
 
-**NOTE: This only works if `wrtc` supports your platform out of the box (some older Ubuntu distributions and versions of OSX). See below for how to make a custom `wrtc` build.**
+Find your `uproxy` repo and run:
 
 ```
-git clone https://github.com/uProxy/uproxy.git
-cd uproxy
-yarn
 grunt simpleSocks
 node build/src/lib/samples/simple-socks-node
 ```
 
 ## Zork
 
-Zork powers cloud servers - cool, we built a [Docker image](https://hub.docker.com/r/uproxy/node-stable/) and now you can easily run a Node.js-based uProxy cloud server: (add `-d localhost` for testing on your workstation)
+We've uploaded a [Docker image](https://hub.docker.com/r/uproxy/node-stable/) and now you can easily run a Node.js-based uProxy cloud server: (add `-d localhost` for testing on your workstation)
 
 ```bash
 git clone https://github.com/uProxy/uproxy-docker.git
@@ -46,70 +104,6 @@ cd uproxy-docker/testing/run-scripts
 ```
 
 **TODO: add -z to [our installer](https://github.com/uProxy/uproxy-docker/blob/master/install-cloud.sh)**
-
-## Custom `wrtc` builds
-
-Here's how to make a custom `wrtc` build which will **work on Linux and run on Docker**:
-
-TO LAUNCH A DOCKER SESSION IN WHICH TO BUILD WRTC:
-```
-docker run --rm -ti -v $PWD:/work -w /work ubuntu:yakkety
-
-apt-get update
-apt-get install -y curl
-curl -sL https://deb.nodesource.com/setup_6.x | bash -
-apt-get install -y nodejs
-npm install -g yarn
-
-apt-get install -y make git python binutils g++
-```
-
-ALSO SEEMS LIKE IF YOU ARE RUNNING ON DOCKER YOU NEED:
-```
-apt-get install -y alsa-base pulseaudio
-```
-
-```
-##
-## build-webrtc
-##
-git clone https://github.com/markandrus/build-webrtc.git
-cd build-webrtc
-
-# PATCH #1 (https://github.com/js-platform/node-webrtc/issues/281#issuecomment-242173952)
-#   edit jakelib/environment.js and add:
-#     'include_pulse_audio=0',
-#     'include_internal_video_render=0'
-
-##
-## node-webrtc
-##
-git clone https://github.com/js-platform/node-webrtc.git
-cd node-webrtc
-export SKIP_DOWNLOAD=true
-export BUILD_WEBRTC_DEPENDENCY=/work/build-webrtc/
-
-# PATCH #2
-#   git fetch origin pull/287/head:fake_audio_device
-#   git checkout fake_audio_device
-#   git merge develop
-
-# IF YOU ARE RUNNING AS ROOT:
-#   echo 'unsafe-perm = true' > /root/.npmrc
-
-npm install
-
-# cleanup:
-rm -fR node_modules/build-webrtc third_party
-```
-
-Aaaaaaaaaaaaaaaaand finally:
-
-```
-node examples/ping-pong-test.js
-```
-
-(find more advice on custom builds at https://github.com/js-platform/node-webrtc/wiki/Building)
 
 # Tools
 
