@@ -7,10 +7,10 @@ uProxy can now be built for Android using the Cordova Chrome Apps (CCA) tool, a.
 Use our Android Docker image:
 
 ```
-./tools/build_env/build_env.sh -v android npm run grunt build_android
+./tools/build_env/build_env.sh -v android yarn run grunt android_debug
 ```
 
-**Note:** Subsequent builds can be sped up with `grunt build_android_lite`. Use this if you've only changed HTML and TypeScript.
+**Note:** Subsequent builds can be sped up with `grunt android_debug_lite`. Use this if you've only changed HTML and TypeScript.
 
 ### The long way
 
@@ -46,7 +46,7 @@ We need to install some Android libraries:
     * Google Play services
     * Google Repository
 
-Now, you can build the app with `grunt build_android`.
+Now, you can build the app with `grunt android_debug`.
 
 #### Troubleshooting
 
@@ -68,8 +68,7 @@ You'll need the `adb` tool. On OSX, it's included with the Android SDK; on Linux
 
 #### Troubleshooting
 
-You may see an error if uProxy is already installed. If so, try first removing it by via
-`Settings -> Apps -> uProxy`.
+You may see an error if uProxy is already installed. If so, try first uninstalling it.
 
 ### Emulation
 
@@ -90,9 +89,10 @@ You can remotely debug the uProxy instance running on your Android device using 
 ![screenshot](http://i.imgur.com/7o1CjnY.png)
 
 ## Creating a Play Store release build
+
 Android app release builds must be signed.  To create a release build:
- 1. Get the appropriate `play_store_keys.p12` and `android-release-keys.properties` files, and symlink them into a `keys` directory in the git repo root.
-   * The uProxy team's release keys are stored in a secure location, not in the public git repository.  Symlinking ensures that you do not accidentally copy the keys into insecure storage.
- 1. Run `grunt release_android`
- 1. From the `build/dev/uproxy/android/platforms/android/build/outputs/apk/` directory, upload `android-release.apk`, `android-x86-release.apk`, and `android-armv7-release.apk` to the Play Store using [the multiple APK upload procedure](http://developer.android.com/google/play/publishing/multiple-apks.html).
-   * This allows us to have a smaller build (~10 MB) for modern Android, and a larger build (~33 MB) for older Android versions that need [Crosswalk](https://crosswalk-project.org/) because the system webview is too old to run uProxy.
+
+1. Get the appropriate `play_store_keys.p12` and `android-release-keys.properties` files and symlink them into a `keys` directory in the git repo's root.
+  * The uProxy team's release keys are stored in a secure location, not in the public git repository. Symlinking ensures that you do not accidentally copy the keys into insecure storage.
+1. Run `grunt android_release`
+1. From the `build/src/android/platforms/android/build/outputs/apk/` directory, upload `android-armv7-release.apk` to the Play Store.
