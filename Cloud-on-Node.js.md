@@ -111,11 +111,11 @@ Useful for quick and dirty tests:
 
 `cd` to your uProxy clone and:
 ```
-docker/testing/run-scripts/image_make.sh node stable
+./docker/testing/run-scripts/image_make.sh node stable
 ./docker/testing/run-scripts/run_pair.sh -p firefox-stable node-stable
 ```
 
-Why the `-p`? Older Zorks assume servers support obfuscation which isn't true of Zork-on-Node.js.
+Why the `-p`? Older Zorks assume servers support obfuscation which isn't true of Zork-on-Node.js - our branch has a quick 'n' dirty patch to workaround that.
 
 ### Deploy a cloud server
 
