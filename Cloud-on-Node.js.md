@@ -119,4 +119,12 @@ Why the `-p`? Older Zorks assume servers support obfuscation which isn't true of
 
 ### Deploy a cloud server
 
-TODO
+If you haven't already done so, build a Docker image for Zork (see above). We'll need to push the image to Docker Hub. Tag the image so that we can push it to Docker Hub without replacing any existing images, e.g. `docker tag uproxy/node-stable trevj/node2`.
+
+Now, SSH into your server and run:
+```
+git clone https://github.com/uProxy/uproxy.git
+cd uproxy
+git checkout trevj-socks-refactor
+./docker/testing/run-scripts/run_cloud.sh -z trevj/node2
+```
