@@ -2,34 +2,45 @@
 
 We'd like to run uProxy cloud servers on Node.js because it will be **cheaper** and **simpler** than running inside Firefox on a (headless) X server.
 
-# Background
-
-[freedom-for-node](https://github.com/freedomjs/freedom-for-node) provides [core.rtcpeerconnection](https://github.com/freedomjs/freedom/blob/master/interface/core.peerconnection.json) with the help of something called [wrtc](https://www.npmjs.com/package/wrtc). `wrtc` is a thin layer (as are several other WebRTC-on-Node.js-type NPMs) over something called [build-webrtc](https://github.com/markandrus/build-webrtc) which makes it possible to compile [WebRTC](https://chromium.googlesource.com/external/webrtc) for Node.js.
-
-This has enabled uProxy to include two sample apps that run in Node.js:
-- [Simple SOCKS](https://github.com/uProxy/uproxy/blob/master/src/lib/simple-socks/freedom-module.ts)
-- [Zork](https://github.com/uProxy/uproxy/blob/master/src/lib/zork/freedom-module.ts)
-
-Great, right? Unfortunately, there are two major problems:
- 1. it's slow as hell: [~25% of Firefox's throughput](https://github.com/uProxy/uproxy/issues/2631)
- 1. it's affected much more by latency than either Chrome or Firefox - [>66% slowdown when that latency rises to ~150ms](https://github.com/uProxy/uproxy/issues/2612)
-
-The latency issue is **doubly** puzzling because uProxy made changes to Chrome in 2015 to improve throughput in the presence of high latency between peers - and `wrtc` is built from the same source.
-
 # Status
 
- * `wrtc` is temperamental: it only supports a couple of architectures out of the box and some patching is required to make it run on Linux and Docker.
- * Regarding latency, our best theory right now surrounds Node.js' threadpools: https://github.com/uProxy/uproxy/issues/2612#issuecomment-244219541
+[freedom-for-node](https://github.com/freedomjs/freedom-for-node) uses something called [wrtc](https://www.npmjs.com/package/wrtc) to provide [core.rtcpeerconnection](https://github.com/freedomjs/freedom/blob/master/interface/core.peerconnection.json). `wrtc` is a thin layer (as are several other WebRTC-on-Node.js-type NPMs) over something called [build-webrtc](https://github.com/markandrus/build-webrtc) which makes it possible to compile [WebRTC](https://chromium.googlesource.com/external/webrtc) for Node.js.
+
+This enabled us to provide a [Simple SOCKS](https://github.com/uProxy/uproxy/blob/master/src/lib/simple-socks/freedom-module.ts) that ran on Node.js. Great, right? We were even able to make Zork run on Node.js, complete with obfuscation. However, there were two major problems:
+ 1. it was extremely slow: [~25% of Firefox's throughput](https://github.com/uProxy/uproxy/issues/2631)
+ 1. it was affected much more by latency than either Chrome or Firefox - [>66% slowdown when that latency rises to ~150ms](https://github.com/uProxy/uproxy/issues/2612)
+
+The latency issue was **doubly** puzzling because uProxy made changes to Chrome in 2015 to improve throughput in the presence of high latency between peers - and `wrtc` is built from the same source.
+
+We had some theories on why performance was so bad under freedom-for-node (threadpools, perhaps  https://github.com/uProxy/uproxy/issues/2612#issuecomment-244219541) but once some quick experiments indicated that Chrome-level performance could be reached by running directly against `wrtc`, we decided to take that route instead. So, we've been re-writing Zork, merging our changes into the https://github.com/uProxy/uproxy/tree/trevj-socks-refactor branch - see below for how to run it.
+
+# Open issues
+
+ * `wrtc` is temperamental: it only supports a couple of architectures out of the box and some patching is required to make it run under Linux/Docker.
+ * No support for obfuscation.
 
 # HOWTO
 
-## Build WebRTC for Node.js
+## Build Zork-for-Node.js
 
-Unless you're one of a handful of supported Linux distributions or older version of OSX, you'll first need to compile the `wrtc` module for your platform. We'll need to check out two Github repos, make some patches, and compile WebRTC. The whole process takes at least ~15GB of disk space and ~30 minutes.
+`cd` to your uproxy clone and run:
 
-**TODO: wrtc does work on some older Ubuntu Docker images, figure out which ones**
+```
+git checkout trevj-socks-refactor
+yarn run clean
+yarn
+yarn run grunt zork
+```
 
-First, checkout the repos:
+## Build wrtc
+
+**OSX users can skip this step: wrtc compiles cleanly there.**
+
+### Build
+
+Linux users, including those building for Docker, should follow this (strictly speaking, `wrtc` currently does install easily on a handful of distributions - but they are getting older and older). We'll need to check out two Github repos, make some patches, and compile WebRTC. The whole process takes at least ~15GB of disk space and ~30 minutes - if you intend to run on a system like a Raspberry Pi, you'll need to cross-compile.
+
+First, checkout these two repos:
 ```
 git clone https://github.com/markandrus/build-webrtc.git
 git clone https://github.com/js-platform/node-webrtc.git
@@ -84,21 +95,28 @@ npm install -g yarn
 echo 'unsafe-perm = true' > /root/.npmrc
 ```
 
-## Simple SOCKS
+### Patch
 
-* Find your `uproxy` repo.
-* Copy the `node-webrtc` from the previous step in `node_modules/wrtc`.
-* `grunt simpleSocks`
-* `node build/src/lib/samples/simple-socks-node`
+In your uProxy clone, delete `node_modules/wrtc` and copy the entire `node-webrtc` there, e.g. `cp ~/node-webrtc ~/uproxy/node_modules/wrtc`).
 
-## Zork
+## Run
 
-We've uploaded a [Docker image](https://hub.docker.com/r/uproxy/node-stable/) and now you can easily run a Node.js-based uProxy cloud server: (add `-d localhost` for testing on your workstation)
+### Quick
 
-```bash
-git clone https://github.com/uProxy/uproxy-docker.git
-cd uproxy-docker/testing/run-scripts
-./run_cloud.sh -z uproxy/node-stable
+Useful for quick and dirty tests:
+
+`node build/src/lib/zork/`
+
+### Backwards Compatibility Tests
+
+`cd` to your uProxy clone and:
+```
+docker/testing/run-scripts/image_make.sh node stable
+./docker/testing/run-scripts/run_pair.sh -p firefox-stable node-stable
 ```
 
-**TODO: add -z to [our installer](https://github.com/uProxy/uproxy-docker/blob/master/install-cloud.sh)**
+Why the `-p`? Older Zorks assume servers support obfuscation which isn't true of Zork-on-Node.js.
+
+### Deploy a cloud server
+
+TODO
