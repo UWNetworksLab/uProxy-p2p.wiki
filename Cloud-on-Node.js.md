@@ -95,6 +95,17 @@ npm install -g yarn
 echo 'unsafe-perm = true' > /root/.npmrc
 ```
 
+### Building for Alpine
+
+I couldn't get it to build on Alpine - the ninja step fails (same stumbling block as Raspberry Pi).
+
+```
+apk add python make git bash binutils g++ curl tar findutils ninja
+```
+
+**But maybe we don't need to, just "cross-compile" for Alpine???**
+
+
 ### Patch
 
 In your uProxy clone, delete `node_modules/wrtc` and copy the entire `node-webrtc` there, e.g. `cp ~/node-webrtc ~/uproxy/node_modules/wrtc`).
